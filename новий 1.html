@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>З Днем Ангела, мамо 💖</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+    }
+
+    .card {
+        background: #fff;
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        max-width: 420px;
+        z-index: 10;
+    }
+
+    h1 {
+        color: #d6336c;
+        margin-bottom: 15px;
+    }
+
+    p {
+        font-size: 18px;
+        color: #333;
+    }
+
+    button {
+        margin-top: 25px;
+        padding: 15px 30px;
+        font-size: 18px;
+        background: #d6336c;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ad2954;
+        transform: scale(1.08);
+    }
+
+    /* ❄️ Сніжинки */
+    .snowflake {
+        position: fixed;
+        top: -20px;
+        color: white;
+        font-size: 14px;
+        user-select: none;
+        pointer-events: none;
+        animation-name: fall;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+        opacity: 0.9;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh);
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>З Днем Ангела, мамо 💐</h1>
+    <p>
+        Дякую тобі за турботу та любов ❤️  
+        Нехай ангел завжди буде поруч ✨
+    </p>
+
+    <button onclick="openSong()">
+        🎶 Натисни, щоб увімкнути пісню
+    </button>
+</div>
+
+<script>
+    // 🎶 Пісня
+    function openSong() {
+        window.location.href = "https://www.youtube.com/watch?v=N3BjRp8QvSc";
+    }
+
+    // ❄️ Сніжинки
+    const COUNT = 50;
+
+    for (let i = 0; i < COUNT; i++) {
+        const snow = document.createElement("div");
+        snow.className = "snowflake";
+        snow.textContent = "❄";
+
+        snow.style.left = Math.random() * 100 + "vw";
+        snow.style.fontSize = (10 + Math.random() * 20) + "px";
+        snow.style.animationDuration = (5 + Math.random() * 6) + "s";
+        snow.style.animationDelay = Math.random() * 5 + "s";
+        snow.style.opacity = Math.random();
+
+        document.body.appendChild(snow);
+    }
+</script>
+
+</body>
+</html>
